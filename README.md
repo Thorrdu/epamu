@@ -1,186 +1,78 @@
-# Application d'Examen EPAMU 112
+# EPAMU 112 : QCM d'entraînement Secouriste-Ambulancier
 
-## 📋 Description
+Application web gratuite pour réviser l'examen de **Secouriste-Ambulancier belge** (aide médicale urgente, 112).
 
-Application web moderne interactive d'aide à l'étude pour les étudiants Secouriste-Ambulancier belge (EPAMU 112). Cette application permet aux étudiants de tester leurs connaissances avec un système de QCM complet basé sur la législation belge.
+**Version en ligne : [https://thorr.ovh/epamu/](https://thorr.ovh/epamu/)**. Fonctionne sur ordinateur et mobile, s'installe comme une application et reste utilisable hors ligne.
 
-## 🌐 Version En Ligne
+## Ce que tu peux faire
 
-Une version gratuite de l'application est disponible en ligne à l'adresse suivante :
+- **Examen blanc** : 20 questions tirées au hasard, correction détaillée à la fin. Tu peux marquer une question « à revoir » avant de terminer.
+- **Entraînement par thème** : choisis un thème (réanimation, législation, pédiatrie, toxicologie…). La correction et l'explication s'affichent après chaque question.
+- **Revoir mes erreurs** : les questions ratées lors de tes sessions précédentes reviennent jusqu'à ce que tu y répondes correctement.
+- **Historique** : tes 30 derniers examens (score, durée). Les données restent dans ton navigateur et ne sont envoyées nulle part.
+- Thème clair ou sombre, raccourcis clavier (1 à 7 ou A à G pour répondre, flèches pour naviguer).
 
-**🔗 [https://thorr.ovh/epamu/](https://thorr.ovh/epamu/)**
+## Format des questions
 
-Accès immédiat sans installation requise. Fonctionne sur tous les navigateurs modernes et appareils.
+| Proposition | Signification |
+|---|---|
+| A, B, C | Propositions propres à la question. **Leur ordre est mélangé à chaque tirage.** |
+| D | Aucune proposition n'est correcte |
+| E | Toutes les propositions sont correctes |
+| F | Il est impossible de répondre : la question est absurde |
+| G | Je ne sais pas |
 
-## 🚀 Fonctionnalités
+Barème : **+1** par bonne réponse, **−0,5** par erreur, **0** pour « Je ne sais pas » ou une question sans réponse.
 
-### 🎯 Système d'Examen
-- **20 questions aléatoires** tirées d'une base de données de **175 questions**
-- **7 réponses possibles** par question :
-  - A, B, C : Réponses standard
-  - D : Aucune proposition n'est correcte
-  - E : Toutes les propositions sont correctes
-  - F : Il est impossible de répondre : la question est absurde
-  - G : Je ne sais pas
+## Contenu
 
-### 📊 Système de Scoring
-- **+1 point** pour chaque bonne réponse
-- **-0.5 point** pour chaque mauvaise réponse
-- **0 point** pour "Je ne sais pas" et questions non répondues
-- **Pourcentage de réussite** calculé automatiquement
+- **171 questions** réparties en 18 thèmes, chacun d'au moins 3 questions.
+- Le contenu a été relu en décembre 2026 selon les **recommandations ERC 2025** et la législation belge en vigueur. Les questions corrigées ou ajoutées citent leur source dans la correction.
+- Le détail de cette relecture se trouve dans [`docs/revue-contenu-erc-2025.md`](docs/revue-contenu-erc-2025.md) : chaque correction, ses sources et les points qui restent à valider.
 
-### 🎨 Interface Moderne
-- Design responsive et adaptatif
-- Navigation intuitive entre les questions
-- Indicateurs visuels de progression
-- Timer en temps réel
-- Animations fluides
+> ⚠️ Outil d'étude indépendant. Les réponses ne sont **pas garanties** et ne remplacent ni tes cours ni tes instructeurs. En cas de doute, ta référence officielle prime. Une erreur ? Ouvre une issue sur [GitHub](https://github.com/Thorrdu/epamu/issues).
 
-### 📚 Catégories de Questions
-- **Réanimation** : RCP, défibrillation, urgences vitales
-- **Responsabilité** : Cadre légal, éthique professionnelle
-- **Hygiène** : Prévention des infections, stérilisation
-- **Anatomie** : Systèmes corporels, physiologie
-- **Conscience** : Échelle de Glasgow, évaluation neurologique
-- **Respiration** : Voies aériennes, ventilation
-- **Circulation** : Système cardiovasculaire, hémorragies
-- **Traumatologie** : Fractures, immobilisation
-- **Urgences** : Pathologies aiguës, premiers secours
-- **Pédiatrie** : Spécificités enfant/nourrisson
-- **Obstétrique** : Accouchement, urgences maternelles
-- **Transport** : Sécurité, positionnement
-- **Matériel** : Équipements, maintenance
-- **Triage** : Classification des urgences
-- **Toxicologie** : Intoxications et antidotes
-- **Brûlures** : Évaluation et traitement
-- **Défibrillation** : Techniques et protocoles
-- **Cartographie** : Localisation et navigation
+## Développement
 
-## 🖥️ Utilisation
+Site statique, sans framework ni étape de compilation : on ouvre `index.html` ou on sert le dossier avec n'importe quel serveur web. Le mode hors ligne nécessite HTTP(S).
 
-### Démarrage d'un Examen
-1. Ouvrez `index.html` dans votre navigateur
-2. Lisez les instructions sur l'écran d'accueil
-3. Cliquez sur "Commencer l'examen"
+```
+index.html            Structure des écrans
+styles.css            Styles (thème clair et sombre)
+questions.js          Banque de questions (données uniquement)
+js/engine.js          Moteur : tirage, mélange des propositions, notation (sans dépendance au DOM)
+js/storage.js         Historique et suivi des erreurs (localStorage, versionné)
+js/app.js             Interface
+sw.js                 Service worker (hors ligne)
+tests/                Tests (node:test)
+scripts/audit-bank.js Statistiques de la banque
+```
 
-### Pendant l'Examen
-- **Navigation** : Utilisez les boutons "Précédent"/"Suivant" ou cliquez sur les numéros
-- **Sélection** : Cliquez sur une réponse pour la sélectionner
-- **Timer** : Le temps s'affiche en continu (informatif uniquement)
-- **Progression** : La barre de progression indique votre avancement
+Commandes (Node 18 ou plus, aucune dépendance à installer) :
 
-### Raccourcis Clavier
-- **Flèches gauche/droite** : Navigation entre questions
-- **Touches 1-7** : Sélection rapide des réponses
-- **Entrée** : Terminer l'examen (dernière question)
+```bash
+npm test         # tests du moteur, du stockage et contrôle d'intégrité de la banque
+npm run audit    # répartition des bonnes réponses et nombre de questions par thème
+```
 
-### Résultats
-- **Score global** : Points obtenus sur 20
-- **Statistiques détaillées** : Bonnes/mauvaises réponses, pourcentage
-- **Analyse question par question** : Votre réponse vs. bonne réponse
-- **Explications pédagogiques** : Justification des bonnes réponses
+### Ajouter ou corriger une question
 
-## 🔧 Structure Technique
+1. Modifie `questions.js`. `correctAnswer` vaut 0 = A, 1 = B, 2 = C, 3 = D, 4 = E, 5 = F. Ajoute un champ `source` (URL) si possible.
+2. Ne cite jamais une lettre A, B ou C dans l'explication, puisque l'ordre est mélangé à l'affichage.
+3. Lance `npm test`. Il vérifie les identifiants uniques, l'absence de doublon, les propositions distinctes et le nombre minimum par thème.
+4. Augmente `CACHE_VERSION` dans `sw.js` pour que les utilisateurs hors ligne reçoivent la mise à jour.
 
-### Fichiers Principaux
-- `index.html` : Structure HTML de l'application
-- `styles.css` : Styles CSS modernes et responsive
-- `questions.js` : Base de données des questions EPAMU 112
-- `app.js` : Logique JavaScript de l'application
+## Historique des versions
 
-### Technologies Utilisées
-- **HTML5** : Structure sémantique moderne
-- **CSS3** : Variables CSS, Grid, Flexbox, animations
-- **JavaScript ES6+** : Classes, modules, async/await
-- **Font Awesome** : Icônes vectorielles
-- **Google Fonts** : Police Inter pour une meilleure lisibilité
+- **v2.0** (décembre 2026) :
+  - nouvelle interface : modes entraînement et révision des erreurs, historique, thème sombre, hors ligne ;
+  - propositions A, B et C mélangées (supprime le biais « réponds B ») ;
+  - relecture complète selon ERC 2025 : 40 corrections, 26 doublons retirés, 22 questions ajoutées ;
+  - tests automatisés.
+- **v1.0** (2025) : version initiale, 175 questions.
 
-## 📱 Compatibilité
+## Contact
 
-### Navigateurs Supportés
-- ✅ Chrome 80+
-- ✅ Firefox 75+
-- ✅ Safari 13+
-- ✅ Edge 80+
+Développé par Thierry Hansens · [Ko-fi](https://ko-fi.com/thorrdu) · [GitHub](https://github.com/Thorrdu/epamu)
 
-### Appareils
-- 💻 **Desktop** : Expérience optimale
-- 📱 **Mobile** : Interface adaptée tactile
-- 📟 **Tablette** : Layout responsive
-
-## 🎓 Contenu Pédagogique
-
-### Conformité Légale
-- Questions basées sur la **législation belge**
-- Protocoles **EPAMU 112** officiels
-- Références aux **recommandations européennes** (ERC)
-- Mise à jour selon les **dernières directives**
-
-### Sources
-- Manuel officiel EPAMU 112
-- Protocoles des services d'urgence belges
-- Recommandations ERC (European Resuscitation Council)
-- Législation belge sur l'aide médicale urgente
-
-## 📞 Contact et Support
-
-**Développeur**
-- 👨‍💻 Thierry Hansens
-- 📧 thierry.hansens@gmail.com
-- ☕ **Support** : [Ko-fi - thorrdu](https://ko-fi.com/thorrdu)
-- 📊 **Base de données** : 175 questions disponibles
-- ⚠️ **Avertissement** : Les bonnes réponses ne sont pas garanties - Vérifiez avec vos sources officielles
-- 🐛 N'hésitez pas à me contacter en cas d'erreur à corriger
-
-## 🔒 Sécurité et Anti-Triche
-
-### Mesures Implémentées
-- **Désactivation du clic droit** : Empêche l'inspection du code
-- **Questions aléatoires** : Ordre différent à chaque session
-- **Avertissement de sortie** : Prévient la perte de progression
-- **Pas de retour en arrière** : Après validation finale
-
-### Recommandations d'Usage
-- Utiliser en mode **examen surveillé**
-- Fermer tous les **autres onglets**
-- Désactiver les **notifications**
-- Prévoir un **environnement calme**
-
-## 📅 Maintenance
-
-### Mises à Jour
-- **Questions** : Ajout/modification dans `questions.js` (actuellement 175 questions)
-- **Corrections** : Révision des erreurs signalées par les utilisateurs
-- **Législation** : Révision selon évolutions réglementaires
-- **Interface** : Améliorations UX/UI continues
-- **Performance** : Optimisations techniques
-
-### ⚠️ Avertissement Important
-Cette application est un **outil d'aide à l'étude** créé de manière indépendante. Les réponses proposées ne sont **pas garanties** et peuvent contenir des erreurs. Il est essentiel de :
-- ✅ Vérifier les réponses avec vos **sources officielles**
-- ✅ Consulter vos **manuels de formation**
-- ✅ Confirmer avec vos **instructeurs**
-- ✅ Signaler toute **erreur** pour correction
-
-### Historique des Versions
-- **v1.0** (2025) : Version initiale avec 175 questions
-- Futures versions : Extension de la base de questions, corrections des erreurs signalées
-
-## 🏆 Objectifs Pédagogiques
-
-### Compétences Évaluées
-- **Connaissances théoriques** : Protocoles, anatomie, physiologie
-- **Réflexes professionnels** : Prise de décision rapide
-- **Conformité légale** : Respect du cadre réglementaire
-- **Sécurité patient** : Prévention des risques
-
-### Niveaux de Réussite
-- **🥇 Excellent (80%+)** : Maîtrise confirmée
-- **🥈 Bien (60-79%)** : Niveau satisfaisant
-- **🥉 Passable (40-59%)** : Révisions recommandées
-- **❌ Insuffisant (<40%)** : Formation supplémentaire nécessaire
-
----
-
-**© 2025 Thierry Hansens**
-*Application créée pour aider les étudiants EPAMU 112* 
+© 2025-2026 Thierry Hansens

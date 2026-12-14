@@ -1,6 +1,11 @@
-// Base de données complète des questions EPAMU 112
-// Questions basées sur la formation Secouriste-Ambulancier belge
-// Total: 330 questions extraites du fichier questions_example.md
+// Banque de questions EPAMU 112 (Secouriste-Ambulancier belge)
+// Données uniquement : la logique se trouve dans js/engine.js.
+// correctAnswer : 0 = A, 1 = B, 2 = C, 3 = D (aucune correcte), 4 = E (toutes correctes), 5 = F (question absurde).
+// L'ordre de A, B et C est mélangé à l'affichage ; D à G restent fixes.
+// source : référence utilisée lors de la relecture (ERC 2025, législation belge…).
+// Vérifier le contenu avec `npm test` et `npm run audit` après chaque modification.
+
+const QUESTIONS_VERSION = '2026.12';
 
 const QUESTION_CATEGORIES = {
     REANIMATION: "Réanimation Cardio-Pulmonaire",
@@ -24,14 +29,13 @@ const QUESTION_CATEGORIES = {
 };
 
 const QUESTIONS_BANK = [
-    // ===== RÉANIMATION CARDIO-PULMONAIRE =====
     {
         id: 1,
         category: QUESTION_CATEGORIES.REANIMATION,
         question: "Pour une réanimation cardio-pulmonaire adulte, quelle est la fréquence idéale de compression thoracique ?",
         answers: [
             "60 à 80 compressions par minute",
-            "80 à 100 compressions par minute", 
+            "80 à 100 compressions par minute",
             "100 à 120 compressions par minute"
         ],
         correctAnswer: 2,
@@ -59,19 +63,21 @@ const QUESTIONS_BANK = [
             "800-1000 ml"
         ],
         correctAnswer: 1,
-        explanation: "Le volume optimal est de 500-600 ml pour assurer une ventilation efficace sans distension gastrique."
+        explanation: "Repère classique : environ 500-600 ml (6-7 ml/kg). L'ERC 2025 insiste surtout sur le critère clinique : insuffler pendant environ 1 seconde, juste assez pour que le thorax commence à se soulever, sans insufflation rapide ou forcée (risque de distension gastrique).",
+        source: "https://www.resuscitationjournal.com/article/S0300-9572%2825%2900283-7/fulltext"
     },
     {
         id: 4,
         category: QUESTION_CATEGORIES.REANIMATION,
         question: "Quel est le volume à insuffler avec ballon et oxygène (100%) lors d'une réanimation cardio-pulmonaire adulte ?",
         answers: [
-            "400-500 ml",
-            "600-700 ml",
+            "300-400 ml",
+            "500-600 ml (juste assez pour soulever visiblement le thorax)",
             "800-1000 ml"
         ],
         correctAnswer: 1,
-        explanation: "Avec ballon et oxygène 100%, le volume optimal est de 600-700 ml."
+        explanation: "Selon l'ERC 2025, les recommandations de ventilation s'appliquent à toutes les formes de ventilation sans voies aériennes sécurisées, y compris le ballon avec ou sans oxygène : insufflation d'environ 1 seconde avec un volume suffisant pour que le thorax se soulève visiblement (environ 500-600 ml chez l'adulte). Il faut éviter l'hyperventilation.",
+        source: "https://www.erc.edu/media/wrhj5sye/gl2025-04-bls-e.pdf"
     },
     {
         id: 5,
@@ -109,8 +115,6 @@ const QUESTIONS_BANK = [
         correctAnswer: 1,
         explanation: "Les compressions se font sur la moitié inférieure du sternum, entre les mamelons."
     },
-
-    // ===== RESPONSABILITÉ ET LÉGISLATION =====
     {
         id: 8,
         category: QUESTION_CATEGORIES.RESPONSABILITE,
@@ -128,12 +132,13 @@ const QUESTIONS_BANK = [
         category: QUESTION_CATEGORIES.RESPONSABILITE,
         question: "Dans quelle catégorie pourrait-on classer le Secouriste-Ambulancier ?",
         answers: [
-            "Professionnel de santé indépendant",
-            "Auxiliaire paramédical",
+            "Professionnel de santé indépendant exerçant sans contrôle",
+            "Professionnel des soins de santé réglementé qui assiste le médecin et l'infirmier (LEPS, chapitre 6)",
             "Médecin d'urgence"
         ],
         correctAnswer: 1,
-        explanation: "Le Secouriste-Ambulancier est classé comme auxiliaire paramédical dans le système de santé belge."
+        explanation: "La loi coordonnée du 10 mai 2015 relative à l'exercice des professions des soins de santé (LEPS) consacre au secouriste-ambulancier un chapitre propre (art. 65-68). Il s'agit d'une personne spécifiquement formée pour assister le médecin ou l'infirmier, ou pour exécuter sous leur contrôle des actes de soins et le transport des patients AMU. Il doit être enregistré auprès du SPF Santé publique.",
+        source: "https://www.ejustice.just.fgov.be/img_l/pdf/2015/05/10/2015A24141_F.pdf"
     },
     {
         id: 10,
@@ -144,8 +149,9 @@ const QUESTIONS_BANK = [
             "Ministère de la Santé Publique",
             "Ministère de la Justice"
         ],
-        correctAnswer: 0,
-        explanation: "Le service 112 dépend du Ministère de l'Intérieur en Belgique."
+        correctAnswer: 1,
+        explanation: "Le secouriste-ambulancier agit sous la tutelle de la Santé publique : son brevet, son enregistrement et son badge 112 relèvent du SPF Santé publique, et les services ambulanciers sont agréés par le Ministre qui a la Santé publique dans ses attributions (loi du 8 juillet 1964, art. 3bis). Ce sont les centres d'appel 112 (préposés) qui dépendent du SPF Intérieur.",
+        source: "https://www.health.belgium.be/fr/professionnels/professionnels-sante/sante-humaine/professions-sante/acces-aux-professions-soins-sante/secouriste-ambulancier"
     },
     {
         id: 11,
@@ -165,23 +171,25 @@ const QUESTIONS_BANK = [
         question: "Que faut-il pour être chauffeur d'ambulances ?",
         answers: [
             "Permis B uniquement",
-            "Permis B + formation spécifique",
+            "Être secouriste-ambulancier, titulaire d'un permis de conduire et d'une attestation d'aptitude à la conduite",
             "Permis D obligatoire"
         ],
         correctAnswer: 1,
-        explanation: "Il faut un permis B et une formation spécifique de conduite d'ambulance."
+        explanation: "Selon l'AR du 4 juillet 2024 fixant les normes d'agrément des services ambulanciers AMU, le service doit disposer de suffisamment de secouristes-ambulanciers titulaires d'un permis de conduire et de l'attestation d'aptitude à la conduite. Le conducteur est l'un des deux S-A de l'équipage.",
+        source: "https://etaamb.openjustice.be/fr/arrete-royal-du-04-juillet-2024_n2024007113.html"
     },
     {
         id: 13,
         category: QUESTION_CATEGORIES.RESPONSABILITE,
-        question: "Qui se trouve, légalement, à bord d'une ambulance '100' ?",
+        question: "Qui se trouve, légalement, à bord d'une ambulance 112 (anciennement « 100 ») ?",
         answers: [
             "Un chauffeur et un S-A",
             "Deux S-A minimum",
             "Un chauffeur, un S-A et un médecin"
         ],
-        correctAnswer: 0,
-        explanation: "Une ambulance 100 doit avoir un chauffeur et au minimum un Secouriste-Ambulancier."
+        correctAnswer: 1,
+        explanation: "L'AR du 4 juillet 2024 définit l'équipage complet comme au minimum deux praticiens ayant la qualification de secouriste-ambulancier, et le départ doit se faire avec un équipage complet. Le conducteur est l'un de ces deux S-A.",
+        source: "https://etaamb.openjustice.be/fr/arrete-royal-du-04-juillet-2024_n2024007113.html"
     },
     {
         id: 14,
@@ -200,12 +208,13 @@ const QUESTIONS_BANK = [
         category: QUESTION_CATEGORIES.RESPONSABILITE,
         question: "En quelle année la première législation concernant l'Aide Médicale Urgente est-elle apparue ?",
         answers: [
-            "1965",
-            "1975", 
+            "1964",
+            "1975",
             "1985"
         ],
         correctAnswer: 0,
-        explanation: "La première législation AMU belge date de 1965."
+        explanation: "La première législation belge sur l'AMU est la loi du 8 juillet 1964 relative à l'aide médicale urgente, entrée en vigueur le 1er juillet 1965. Elle reste aujourd'hui la base légale de l'AMU.",
+        source: "https://www.ejustice.just.fgov.be/eli/loi/1964/07/08/1964070807/justel"
     },
     {
         id: 16,
@@ -225,11 +234,12 @@ const QUESTIONS_BANK = [
         question: "Lors d'une intervention demandée par le 112, qui décide en finalité de l'hôpital d'admission d'une victime ?",
         answers: [
             "Le Secouriste-Ambulancier",
-            "Le médecin régulateur",
+            "Le préposé du centre 112",
             "Le patient lui-même"
         ],
         correctAnswer: 1,
-        explanation: "C'est le médecin régulateur du centre 112 qui détermine l'hôpital d'admission."
+        explanation: "Selon la loi du 8 juillet 1964 (art. 5 et 6) et l'AR du 4 juillet 2024, l'ambulance transporte le patient vers l'hôpital indiqué par le préposé du système d'appel unifié (112), en principe le plus proche avec un service d'urgences (calculé en temps d'intervention). Si un SMUR est présent, son médecin peut demander l'hôpital le plus adéquat, que le préposé désigne alors.",
+        source: "https://www.ejustice.just.fgov.be/eli/loi/1964/07/08/1964070807/justel"
     },
     {
         id: 18,
@@ -253,45 +263,34 @@ const QUESTIONS_BANK = [
             "N'importe quelle faute"
         ],
         correctAnswer: 1,
-        explanation: "La responsabilité pénale nécessite une faute caractérisée (négligence grave, imprudence)."
+        explanation: "Depuis l'entrée en vigueur du nouveau Code pénal belge (2026), les atteintes involontaires à l'intégrité physique et l'homicide involontaire exigent une faute lourde, c'est-à-dire un défaut grave de prévoyance ou de précaution (art. 7). Une simple imprudence légère peut engager la responsabilité civile, mais plus la responsabilité pénale. Sous l'ancien Code pénal (art. 418-420), la faute la plus légère suffisait.",
+        source: "https://leodium-avocats.be/responsabilite-medicale-ce-qui-change-au-penal/"
     },
     {
         id: 20,
         category: QUESTION_CATEGORIES.RESPONSABILITE,
-        question: "Qui est praticien de l'Art de Soigner ?",
+        question: "Qui sont les praticiens de l'art de guérir ?",
         answers: [
             "Le médecin uniquement",
             "Médecin, dentiste, pharmacien",
             "Tous les professionnels de santé"
         ],
         correctAnswer: 1,
-        explanation: "Les praticiens de l'Art de Soigner sont les médecins, dentistes et pharmaciens."
+        explanation: "Les praticiens de l'art de guérir sont les médecins, les dentistes et les pharmaciens (art médical et art pharmaceutique, loi coordonnée du 10 mai 2015). Les autres professions (infirmiers, kinésithérapeutes, sages-femmes, secouristes-ambulanciers, professions paramédicales…) sont des professions des soins de santé distinctes.",
+        source: "https://www.ejustice.just.fgov.be/img_l/pdf/2015/05/10/2015A24141_F.pdf"
     },
-
-    // ===== HYGIÈNE ET SÉCURITÉ =====
     {
         id: 21,
         category: QUESTION_CATEGORIES.HYGIENE,
         question: "Que faut-il pour un lavage hygiénique des mains ?",
         answers: [
             "Eau froide et savon pendant 15 secondes",
-            "Eau tiède, savon et friction pendant 30 secondes minimum",
+            "Eau, savon doux et friction de toutes les faces des mains, 40 à 60 secondes au total, puis séchage avec un essuie à usage unique",
             "Uniquement solution hydroalcoolique"
         ],
         correctAnswer: 1,
-        explanation: "Le lavage hygiénique nécessite eau tiède, savon et friction pendant au moins 30 secondes."
-    },
-    {
-        id: 22,
-        category: QUESTION_CATEGORIES.HYGIENE,
-        question: "Par quoi faut-il commencer le nettoyage du matériel d'intervention utilisé ?",
-        answers: [
-            "Directement par la désinfection",
-            "Par un prélavage à l'eau claire",
-            "Par un nettoyage avec détergent"
-        ],
-        correctAnswer: 1,
-        explanation: "Il faut toujours commencer par un prélavage à l'eau claire pour éliminer les souillures grossières."
+        explanation: "Selon le Conseil Supérieur de la Santé (avis 9344) et l'OMS, le lavage des mains à l'eau et au savon doux dure 40 à 60 secondes au total (mouillage, friction de toutes les faces, rinçage, séchage avec un essuie à usage unique). Pendant les soins, il est réservé aux mains visiblement souillées. Dans les autres cas, la référence est la friction hydroalcoolique (20-30 s).",
+        source: "https://www.chba.be/images/site/Hygiene/Css_9344_avis_hygiene_des_mains2018.pdf"
     },
     {
         id: 23,
@@ -310,12 +309,13 @@ const QUESTIONS_BANK = [
         category: QUESTION_CATEGORIES.HYGIENE,
         question: "Que permet la désinfection des mains ?",
         answers: [
-            "Éliminer toutes les bactéries",
+            "Éliminer toutes les bactéries (stérilisation des mains)",
             "Réduire la flore microbienne transitoire",
-            "Remplacer le lavage des mains"
+            "Nettoyer des mains visiblement souillées de sang"
         ],
         correctAnswer: 1,
-        explanation: "La désinfection réduit la flore microbienne transitoire mais ne remplace pas le lavage."
+        explanation: "La friction hydroalcoolique réduit fortement la flore transitoire, mais n'élimine pas tous les micro-organismes. Pendant les soins, c'est la technique de référence (CSS 9344) et elle remplace le lavage si les mains ne sont pas visiblement souillées. Elle est inefficace sur des mains souillées : il faut alors d'abord laver à l'eau et au savon, sécher, puis désinfecter.",
+        source: "https://www.chba.be/images/site/Hygiene/Css_9344_avis_hygiene_des_mains2018.pdf"
     },
     {
         id: 25,
@@ -339,7 +339,8 @@ const QUESTIONS_BANK = [
             "Gants et surblouse"
         ],
         correctAnswer: 1,
-        explanation: "Pour les maladies aéroportées, il faut un masque FFP2 minimum et protection oculaire."
+        explanation: "Précautions « gouttelettes » (grippe, méningite à méningocoque) : masque chirurgical, protection oculaire si risque de projection. Précautions « air » (tuberculose, varicelle, rougeole) : masque FFP2 bien ajusté. En pratique préhospitalière, devant une suspicion de maladie respiratoire contagieuse, le FFP2 avec protection oculaire couvre les deux situations.",
+        source: "https://www.cdc.gov/infection-control/hcp/isolation-precautions/index.html"
     },
     {
         id: 27,
@@ -358,12 +359,13 @@ const QUESTIONS_BANK = [
         category: QUESTION_CATEGORIES.HYGIENE,
         question: "Que doit faire le S-A en cas d'accident d'exposition au sang ?",
         answers: [
-            "Nettoyer et désinfecter immédiatement",
-            "Consulter un médecin dans les 48h",
-            "Déclarer l'accident et consulter rapidement"
+            "Faire saigner la plaie en la pressant, puis terminer la garde",
+            "Consulter un médecin dans les 7 jours",
+            "Laver à l'eau et au savon, désinfecter, puis déclarer l'accident et consulter un médecin en urgence"
         ],
         correctAnswer: 2,
-        explanation: "Accident d'exposition au sang = déclaration obligatoire + consultation médicale urgente."
+        explanation: "En cas d'AES : ne pas faire saigner. Laver soigneusement à l'eau et au savon, puis désinfecter (alcool 70° ou antiseptique) ; pour les muqueuses, rincer abondamment. Ensuite, consulter en urgence (une éventuelle prophylaxie VIH doit débuter idéalement dans les premières heures, au plus tard dans les 72 h) et déclarer l'accident du travail.",
+        source: "https://www.cbip.be/fr/articles/2026?folia=2025&matches=preventie%7Cpreventieve%7Cprescrire"
     },
     {
         id: 29,
@@ -383,37 +385,12 @@ const QUESTIONS_BANK = [
         question: "Où le S-A doit-il éliminer les déchets de classe B2 ?",
         answers: [
             "Poubelle normale",
-            "Container spécifique DASRI",
-            "Incinération directe"
+            "Récipient spécifique « déchets de classe B2 » (rigide, étanche, à usage unique)",
+            "Incinération directe par le S-A"
         ],
         correctAnswer: 1,
-        explanation: "Les déchets B2 (infectieux) vont dans les containers DASRI spécialisés."
-    },
-
-    // ===== ANATOMIE ET PHYSIOLOGIE =====
-    {
-        id: 31,
-        category: QUESTION_CATEGORIES.ANATOMIE,
-        question: "Que comprend le système nerveux central ?",
-        answers: [
-            "Cerveau et moelle épinière",
-            "Cerveau, cervelet et nerfs",
-            "Moelle épinière et nerfs périphériques"
-        ],
-        correctAnswer: 0,
-        explanation: "Le système nerveux central comprend le cerveau et la moelle épinière."
-    },
-    {
-        id: 32,
-        category: QUESTION_CATEGORIES.ANATOMIE,
-        question: "Que réalise le système nerveux périphérique ?",
-        answers: [
-            "Commande les réflexes",
-            "Liaison entre SNC et organes",
-            "Production d'hormones"
-        ],
-        correctAnswer: 1,
-        explanation: "Le système nerveux périphérique assure la liaison entre le SNC et les organes."
+        explanation: "Les déchets de classe B2 (déchets de soins à risque infectieux, objets piquants/tranchants, sang…) sont placés dans des récipients spécifiques rigides, étanches, à usage unique, étiquetés « DÉCHETS DE CLASSE B2 » (UN 3291). Ils sont ensuite collectés par un opérateur agréé pour être incinérés.",
+        source: "https://wallex.wallonie.be/files/pdfs/11/8870_Arr%C3%AAt%C3%A9_du_Gouvernement_wallon_relatif_aux_d%C3%A9chets_d'activit%C3%A9s_hospitali%C3%A8res_et_de_soins_de_sant%C3%A9_08-04-2020-.pdf"
     },
     {
         id: 33,
@@ -464,55 +441,18 @@ const QUESTIONS_BANK = [
         explanation: "La rate a un rôle immunitaire et hématologique, pas digestif."
     },
     {
-        id: 37,
-        category: QUESTION_CATEGORIES.ANATOMIE,
-        question: "Par quel organe est sécrété la bile ?",
-        answers: [
-            "Le pancréas",
-            "Le foie",
-            "La vésicule biliaire"
-        ],
-        correctAnswer: 1,
-        explanation: "La bile est sécrétée par le foie et stockée dans la vésicule biliaire."
-    },
-    {
-        id: 38,
-        category: QUESTION_CATEGORIES.ANATOMIE,
-        question: "Quels sont les organes chargés de l'épuration de l'organisme ?",
-        answers: [
-            "Foie et reins",
-            "Poumons et foie",
-            "Reins et intestins"
-        ],
-        correctAnswer: 0,
-        explanation: "Le foie et les reins sont les principaux organes d'épuration."
-    },
-    {
-        id: 39,
-        category: QUESTION_CATEGORIES.ANATOMIE,
-        question: "Quelle est la partie du corps que l'on divise en quatre quadrants ?",
-        answers: [
-            "Le thorax",
-            "L'abdomen",
-            "Le bassin"
-        ],
-        correctAnswer: 1,
-        explanation: "L'abdomen est divisé en 4 quadrants pour l'examen clinique."
-    },
-    {
         id: 40,
         category: QUESTION_CATEGORIES.ANATOMIE,
         question: "Quelle est la position anatomique de référence ?",
         answers: [
-            "Debout, bras le long du corps",
-            "Debout, bras tendus, paumes vers l'avant",
+            "Debout, bras le long du corps, paumes tournées vers les cuisses",
+            "Debout, face à l'observateur, bras le long du corps, paumes tournées vers l'avant",
             "Couché sur le dos"
         ],
         correctAnswer: 1,
-        explanation: "Position anatomique : debout, bras tendus, paumes vers l'avant."
+        explanation: "Position anatomique de référence : sujet debout, face à l'observateur, regard horizontal, membres supérieurs le long du corps, paumes tournées vers l'avant (pouces vers l'extérieur), pieds joints.",
+        source: "https://fr.wikipedia.org/wiki/Position_anatomique"
     },
-
-    // ===== CONSCIENCE ET NEUROLOGIE =====
     {
         id: 41,
         category: QUESTION_CATEGORIES.CONSCIENCE,
@@ -524,54 +464,6 @@ const QUESTIONS_BANK = [
         ],
         correctAnswer: 1,
         explanation: "Évaluation progressive : stimulus verbal d'abord, puis douloureux si pas de réponse."
-    },
-    {
-        id: 42,
-        category: QUESTION_CATEGORIES.CONSCIENCE,
-        question: "Lors de l'évaluation du niveau de conscience d'une victime sur l'échelle de GLASGOW, quel côté faut-il prendre en compte ?",
-        answers: [
-            "Le côté droit uniquement",
-            "Le côté le plus réactif",
-            "Le côté le moins réactif"
-        ],
-        correctAnswer: 1,
-        explanation: "On évalue toujours la meilleure réponse obtenue (côté le plus réactif)."
-    },
-    {
-        id: 43,
-        category: QUESTION_CATEGORIES.CONSCIENCE,
-        question: "A quoi faut-il être attentif lorsque l'on stimule une victime ?",
-        answers: [
-            "À la force utilisée",
-            "Aux réactions et à ne pas aggraver les lésions",
-            "Au temps de stimulation"
-        ],
-        correctAnswer: 1,
-        explanation: "Il faut observer les réactions et éviter d'aggraver d'éventuelles lésions."
-    },
-    {
-        id: 44,
-        category: QUESTION_CATEGORIES.CONSCIENCE,
-        question: "Comment appelle-t-on des pupilles asymétriques ?",
-        answers: [
-            "Anisocorie",
-            "Mydriase",
-            "Myosis"
-        ],
-        correctAnswer: 0,
-        explanation: "L'anisocorie désigne des pupilles de taille différente."
-    },
-    {
-        id: 45,
-        category: QUESTION_CATEGORIES.CONSCIENCE,
-        question: "Quel est le risque le plus fréquent pour une personne inconsciente ?",
-        answers: [
-            "L'hypothermie",
-            "L'obstruction des voies aériennes",
-            "Les convulsions"
-        ],
-        correctAnswer: 1,
-        explanation: "Le principal risque chez l'inconscient est l'obstruction des voies aériennes."
     },
     {
         id: 46,
@@ -596,18 +488,6 @@ const QUESTIONS_BANK = [
         ],
         correctAnswer: 1,
         explanation: "Après l'approche, libérer d'abord les voies aériennes."
-    },
-    {
-        id: 48,
-        category: QUESTION_CATEGORIES.CONSCIENCE,
-        question: "Quel est le principal avantage de la PLS ?",
-        answers: [
-            "Facilite l'examen",
-            "Maintient les voies aériennes libres",
-            "Position de confort"
-        ],
-        correctAnswer: 1,
-        explanation: "La PLS maintient les voies aériennes libres et facilite l'évacuation des sécrétions."
     },
     {
         id: 49,
@@ -669,8 +549,6 @@ const QUESTIONS_BANK = [
         correctAnswer: 0,
         explanation: "La mydriase désigne des pupilles très dilatées."
     },
-
-    // ===== RESPIRATION ET VENTILATION =====
     {
         id: 54,
         category: QUESTION_CATEGORIES.RESPIRATION,
@@ -686,14 +564,15 @@ const QUESTIONS_BANK = [
     {
         id: 55,
         category: QUESTION_CATEGORIES.RESPIRATION,
-        question: "Quels sont les muscles qui participent à une respiration dyspnéique avec tirage ?",
+        question: "Quels muscles supplémentaires (non sollicités au repos) sont recrutés lors d'un tirage inspiratoire ?",
         answers: [
-            "Diaphragme et intercostaux",
-            "Muscles accessoires (cou, épaules)",
-            "Muscles abdominaux"
+            "Le diaphragme",
+            "Les muscles accessoires du cou et des épaules (sterno-cléido-mastoïdiens, scalènes)",
+            "Les muscles des membres inférieurs"
         ],
         correctAnswer: 1,
-        explanation: "En dyspnée avec tirage : muscles accessoires du cou et des épaules."
+        explanation: "Le diaphragme et les intercostaux travaillent déjà au repos. En cas de tirage inspiratoire, on voit en plus se contracter les muscles accessoires du cou et des épaules (creusement sus-claviculaire et intercostal). Lors d'une expiration forcée, les abdominaux peuvent aussi être recrutés.",
+        source: "https://www.kenhub.com/fr/library/anatomie/anatomie-de-la-respiration"
     },
     {
         id: 56,
@@ -708,40 +587,17 @@ const QUESTIONS_BANK = [
         explanation: "L'épiglotte ferme l'entrée du larynx pendant la déglutition."
     },
     {
-        id: 57,
-        category: QUESTION_CATEGORIES.RESPIRATION,
-        question: "Quel est le volume d'air déplacé lors de la respiration normale d'un adulte au repos ?",
-        answers: [
-            "300 ml",
-            "500 ml",
-            "800 ml"
-        ],
-        correctAnswer: 1,
-        explanation: "Le volume courant normal chez l'adulte est d'environ 500 ml."
-    },
-    {
         id: 58,
         category: QUESTION_CATEGORIES.RESPIRATION,
         question: "Quel est normalement le pourcentage de monoxyde de carbone (CO) présent dans l'air expiré ?",
         answers: [
-            "0%",
-            "1-2%",
-            "5%"
+            "Pratiquement 0 % (seulement des traces de quelques ppm)",
+            "1-2 %",
+            "5 %"
         ],
         correctAnswer: 0,
-        explanation: "Normalement, il n'y a pas de CO dans l'air expiré (0%)."
-    },
-    {
-        id: 59,
-        category: QUESTION_CATEGORIES.RESPIRATION,
-        question: "Où est situé le centre de commande autonome de la respiration ?",
-        answers: [
-            "Dans le cerveau",
-            "Dans le bulbe rachidien",
-            "Dans la moelle épinière"
-        ],
-        correctAnswer: 1,
-        explanation: "Le centre respiratoire se trouve dans le bulbe rachidien."
+        explanation: "L'air expiré ne contient normalement que des traces de monoxyde de carbone (environ 1 à 6 ppm chez un non-fumeur, soit moins de 0,001 %), issues de la dégradation de l'hémoglobine. Chez le fumeur ou après une intoxication, ce taux augmente nettement. À ne pas confondre avec le CO2, qui représente environ 4 à 5 % de l'air expiré.",
+        source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1742317/"
     },
     {
         id: 60,
@@ -767,19 +623,18 @@ const QUESTIONS_BANK = [
         correctAnswer: 1,
         explanation: "La vérification VES ne doit pas dépasser 10 secondes."
     },
-
-    // ===== MATÉRIEL ET OXYGÈNE =====
     {
         id: 62,
         category: QUESTION_CATEGORIES.MATERIEL,
         question: "Que signifie le signal d'alerte émis par un pulse-oxymètre ?",
         answers: [
-            "Saturation < 90%",
-            "Dysfonctionnement du capteur",
-            "Les deux réponses sont possibles"
+            "Une saturation passée sous le seuil d'alarme réglé",
+            "Un problème de signal ou de capteur (capteur mal placé, mouvements, extrémités froides, vernis)",
+            "Une fréquence cardiaque hors des limites d'alarme réglées"
         ],
-        correctAnswer: 2,
-        explanation: "L'alarme peut indiquer une désaturation ou un problème technique."
+        correctAnswer: 4,
+        explanation: "L'alarme d'un oxymètre de pouls peut signaler une désaturation sous le seuil réglé, une fréquence cardiaque trop basse ou trop haute, ou un problème technique (mauvais signal, capteur déplacé, mouvements, mauvaise perfusion, vernis). Il faut toujours vérifier l'état clinique de la victime avant d'incriminer l'appareil.",
+        source: "https://www.brit-thoracic.org.uk/document-library/guidelines/emergency-oxygen/bts-guideline-for-oxygen-use-in-adults-in-healthcare-and-emergency-settings/"
     },
     {
         id: 63,
@@ -804,18 +659,6 @@ const QUESTIONS_BANK = [
         ],
         correctAnswer: 1,
         explanation: "Masque haute concentration : 10-15 L/min pour maintenir le ballon réservoir gonflé."
-    },
-    {
-        id: 65,
-        category: QUESTION_CATEGORIES.MATERIEL,
-        question: "Qu'indique le pulse-oxymètre ?",
-        answers: [
-            "La saturation en oxygène",
-            "La pression artérielle",
-            "La fréquence respiratoire"
-        ],
-        correctAnswer: 0,
-        explanation: "Le pulse-oxymètre mesure la saturation en oxygène (SpO2)."
     },
     {
         id: 66,
@@ -868,28 +711,15 @@ const QUESTIONS_BANK = [
     {
         id: 70,
         category: QUESTION_CATEGORIES.MATERIEL,
-        question: "Pour ventiler une victime avec un ballon, sur quel débit faut-il régler la bouteille d'air ?",
+        question: "Pour ventiler une victime avec un ballon autoremplisseur muni d'un réservoir, sur quel débit faut-il régler la bouteille d'oxygène ?",
         answers: [
             "5-8 L/min",
-            "10-15 L/min",
-            "20-25 L/min"
+            "15 L/min (réservoir gonflé)",
+            "25-30 L/min"
         ],
         correctAnswer: 1,
-        explanation: "Pour la ventilation au ballon : 10-15 L/min d'oxygène."
-    },
-
-    // ===== CIRCULATION ET CARDIOLOGIE =====
-    {
-        id: 71,
-        category: QUESTION_CATEGORIES.CIRCULATION,
-        question: "Que permet le système circulatoire ?",
-        answers: [
-            "Transport des gaz et nutriments",
-            "Régulation thermique uniquement",
-            "Protection contre les infections"
-        ],
-        correctAnswer: 0,
-        explanation: "Le système circulatoire transporte oxygène, nutriments et déchets dans l'organisme."
+        explanation: "L'ERC 2025 recommande d'administrer pendant la RCP la plus haute concentration d'oxygène possible. Avec un ballon muni d'un réservoir, on règle environ 15 L/min pour garder le réservoir gonflé. Après le retour d'une circulation spontanée, on adapte le débit pour viser une SpO2 de 94-98 %.",
+        source: "https://www.erc.edu/media/vedoa2ga/gl2025-05-als-e.pdf"
     },
     {
         id: 72,
@@ -939,8 +769,6 @@ const QUESTIONS_BANK = [
         correctAnswer: 1,
         explanation: "Position demi-assise pour faciliter la respiration et réduire le travail cardiaque."
     },
-
-    // ===== PÉDIATRIE =====
     {
         id: 76,
         category: QUESTION_CATEGORIES.PEDIATRIE,
@@ -951,7 +779,8 @@ const QUESTIONS_BANK = [
             "2 à 10 ans"
         ],
         correctAnswer: 0,
-        explanation: "Jeunes enfants : 1 à 8 ans selon les classifications pédiatriques d'urgence."
+        explanation: "Dans la classification du cours, le « jeune enfant » a de 1 à 8 ans. Attention : les recommandations ERC 2025 distinguent seulement le nourrisson (moins d'1 an) et l'enfant (d'1 an à la puberté).",
+        source: "https://www.erc.edu/media/ad5dtph1/gl2025-01-exec-e.pdf"
     },
     {
         id: 77,
@@ -966,92 +795,43 @@ const QUESTIONS_BANK = [
         explanation: "Fréquence cardiaque normale du bébé : 100-160 battements/minute."
     },
     {
-        id: 78,
-        category: QUESTION_CATEGORIES.PEDIATRIE,
-        question: "Quelle est la fréquence respiratoire normale du jeune enfant ?",
-        answers: [
-            "12-20/min",
-            "20-30/min",
-            "30-40/min"
-        ],
-        correctAnswer: 1,
-        explanation: "Fréquence respiratoire normale du jeune enfant : 20-30 respirations/minute."
-    },
-    {
-        id: 79,
-        category: QUESTION_CATEGORIES.PEDIATRIE,
-        question: "Lors du contrôle de la circulation chez un bébé, quel pouls faut-il palper ?",
-        answers: [
-            "Pouls radial",
-            "Pouls carotidien",
-            "Pouls brachial ou fémoral"
-        ],
-        correctAnswer: 2,
-        explanation: "Chez le bébé, palper le pouls brachial ou fémoral car plus facile à percevoir."
-    },
-    {
         id: 80,
         category: QUESTION_CATEGORIES.PEDIATRIE,
-        question: "La tête du bébé représente quelle proportion de son poids ?",
+        question: "Chez le nouveau-né, la tête représente environ quelle proportion de la taille (longueur) du corps ?",
         answers: [
             "1/6",
             "1/4",
             "1/3"
         ],
         correctAnswer: 1,
-        explanation: "La tête représente environ 1/4 du poids corporel chez le bébé."
+        explanation: "À la naissance, la tête représente environ 1/4 de la longueur du corps, contre environ 1/7 à 1/8 chez l'adulte. Cette tête volumineuse et lourde, sur une nuque faible, explique pourquoi on place un petit coussin sous les épaules pour garder les voies aériennes du nourrisson en position neutre.",
+        source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3400202/"
     },
-
-    // ===== OBSTÉTRIQUE =====
     {
         id: 81,
         category: QUESTION_CATEGORIES.OBSTETRIQUE,
-        question: "Dans quelle position doit s'effectuer le transport d'une parturiente ?",
+        question: "Lorsque l'accouchement devient imminent pendant le transport, comment installe-t-on la parturiente sur le brancard (ambulance à l'arrêt) ?",
         answers: [
             "En position assise",
             "En position couchée",
             "Tête aux pieds sur le brancard"
         ],
         correctAnswer: 2,
-        explanation: "Le transport d'une parturiente s'effectue tête aux pieds sur le brancard pour faciliter l'accouchement si nécessaire."
+        explanation: "Pendant le transport, on installe la parturiente de préférence en décubitus latéral gauche (jamais à plat dos, car l'utérus comprime la veine cave). Si l'accouchement devient imminent, on arrête l'ambulance et on l'installe « tête aux pieds » (tête vers l'arrière de la cellule) pour pouvoir réaliser les gestes de l'accouchement.",
+        source: "https://www.guide-regulation-medicale.fr/index.php?action=FrontDetailView&module=Fiche&record=824"
     },
-    {
-        id: 82,
-        category: QUESTION_CATEGORIES.OBSTETRIQUE,
-        question: "Lors d'un accouchement inopiné, en présence de circulaire(s) autour du cou de l'enfant, que faut-il faire dans un premier temps ?",
-        answers: [
-            "Couper immédiatement le cordon",
-            "Tenter de le dégager délicatement",
-            "Laisser faire la nature"
-        ],
-        correctAnswer: 1,
-        explanation: "Essayer d'abord de dégager délicatement le cordon par-dessus la tête."
-    },
-    {
-        id: 83,
-        category: QUESTION_CATEGORIES.OBSTETRIQUE,
-        question: "Que faut-il faire lors d'une procidence ombilicale ?",
-        answers: [
-            "Repousser le cordon dans le vagin",
-            "Position genupectorale et oxygène",
-            "Accélérer l'accouchement"
-        ],
-        correctAnswer: 1,
-        explanation: "Procidence ombilicale : position genupectorale, oxygène et transport urgent."
-    },
-
-    // ===== TRAUMATOLOGIE =====
     {
         id: 84,
         category: QUESTION_CATEGORIES.TRAUMATOLOGIE,
-        question: "Comment le Secouriste-Ambulancier doit-il procéder pour réaligner une fracture ?",
+        question: "Lorsqu'un réalignement d'une fracture déplacée d'un os long est indiqué (immobilisation impossible ou pouls distal absent), comment le Secouriste-Ambulancier doit-il procéder ?",
         answers: [
             "Traction axiale douce et progressive",
             "Manipulation énergique",
             "Ne jamais réaligner"
         ],
         correctAnswer: 0,
-        explanation: "Réalignement par traction axiale douce et progressive si nécessaire."
+        explanation: "Par principe, on immobilise une fracture dans la position trouvée (ERC). Un réalignement n'est fait que par un intervenant formé, si l'angulation empêche l'immobilisation ou le transport, ou si la vascularisation distale est compromise. Il se fait par une traction axiale douce et progressive, en contrôlant le pouls, la motricité et la sensibilité avant et après. Jamais sur une articulation, et on arrête en cas de résistance ou de douleur majeure.",
+        source: "https://www.resuscitationjournal.com/article/S0300-9572(21)00066-6/fulltext"
     },
     {
         id: 85,
@@ -1089,8 +869,6 @@ const QUESTIONS_BANK = [
         correctAnswer: 1,
         explanation: "Corps étranger pénétrant : laisser en place et immobiliser pour éviter les lésions."
     },
-
-    // ===== TRANSPORT ET LOGISTIQUE =====
     {
         id: 88,
         category: QUESTION_CATEGORIES.TRANSPORT,
@@ -1117,7 +895,7 @@ const QUESTIONS_BANK = [
     },
     {
         id: 90,
-        category: QUESTION_CATEGORIES.TRANSPORT,
+        category: QUESTION_CATEGORIES.CARTOGRAPHIE,
         question: "Sur une carte à l'échelle 1/100.000, que représente 1 cm ?",
         answers: [
             "100 mètres",
@@ -1127,19 +905,18 @@ const QUESTIONS_BANK = [
         correctAnswer: 1,
         explanation: "Échelle 1/100.000 : 1 cm sur la carte = 1 kilomètre sur le terrain."
     },
-
-    // ===== DÉFIBRILLATION =====
     {
         id: 91,
         category: QUESTION_CATEGORIES.DEFIBRILLATION,
-        question: "A partir de quel âge approximatif une victime peut-elle bénéficier d'un DEA ?",
+        question: "Selon l'ERC 2025, à partir de quel âge approximatif (ou poids) utilise-t-on le DEA en mode adulte standard plutôt qu'en mode pédiatrique ?",
         answers: [
             "1 an",
             "8 ans",
             "12 ans"
         ],
         correctAnswer: 1,
-        explanation: "DEA à partir de 8 ans environ (ou 25 kg) avec électrodes adultes."
+        explanation: "ERC 2025 : mode pédiatrique (si disponible) chez tous les nourrissons et enfants de moins de 25 kg (environ 8 ans) ; au-delà, mode adulte standard. Si le DEA n'a pas de mode enfant, l'utiliser tel quel en mode adulte : un DEA peut être utilisé à tout âge.",
+        source: "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf"
     },
     {
         id: 92,
@@ -1168,17 +945,16 @@ const QUESTIONS_BANK = [
     {
         id: 94,
         category: QUESTION_CATEGORIES.DEFIBRILLATION,
-        question: "Dans quel cas un DEA ne doit-il pas être appliqué ?",
+        question: "Dans quel(s) cas un DEA ne doit-il pas être appliqué chez une victime en arrêt cardiaque ?",
         answers: [
             "Victime mouillée",
             "Présence d'un pacemaker",
             "Surface métallique"
         ],
-        correctAnswer: 0,
-        explanation: "Ne pas utiliser le DEA si la victime est mouillée (risque d'électrocution)."
+        correctAnswer: 3,
+        explanation: "Aucune de ces situations n'empêche la défibrillation. Victime mouillée (noyade) : sécher le thorax puis poser les électrodes (ERC 2025). Pacemaker/défibrillateur implanté : placer l'électrode à distance du boîtier. Surface métallique ou sol mouillé : pas de contre-indication, ne pas toucher la victime pendant l'analyse et le choc.",
+        source: "https://www.resuscitationjournal.com/article/S0300-9572%2825%2900264-3/fulltext"
     },
-
-    // ===== URGENCES MÉDICALES =====
     {
         id: 95,
         category: QUESTION_CATEGORIES.URGENCES,
@@ -1215,8 +991,6 @@ const QUESTIONS_BANK = [
         correctAnswer: 0,
         explanation: "Anisocorie : inégalité pupillaire (pupilles de taille différente)."
     },
-
-    // ===== BRÛLURES =====
     {
         id: 98,
         category: QUESTION_CATEGORIES.BRULURES,
@@ -1234,31 +1008,18 @@ const QUESTIONS_BANK = [
         category: QUESTION_CATEGORIES.BRULURES,
         question: "Que faut-il faire pour un membre gelé ?",
         answers: [
-            "Réchauffement rapide à l'eau chaude",
-            "Réchauffement passif et transport",
-            "Massage énergique"
+            "Réchauffement rapide à l'eau très chaude (> 45 °C)",
+            "Protection, réchauffement passif sans frotter et transport",
+            "Massage énergique ou frottement avec de la neige"
         ],
         correctAnswer: 1,
-        explanation: "Gelure : réchauffement passif, protection et transport médical."
+        explanation: "Gelure en préhospitalier : retirer bagues et vêtements serrés, ne jamais frotter ni masser, protéger du regel, réchauffer passivement et transporter. Le réchauffement actif se fait dans de l'eau tiède à 37-39 °C (pas chaude) pendant environ 30 min, seulement si tout risque de regel est exclu (WMS 2024).",
+        source: "https://wms.org/magazine/magazine/1494/Frostbite-Summary-2024/default.aspx"
     },
-    {
-        id: 100,
-        category: QUESTION_CATEGORIES.BRULURES,
-        question: "Que faut-il faire pour dégager une victime pendue ?",
-        answers: [
-            "Couper la corde et laisser tomber",
-            "Soutenir le corps avant de couper",
-            "Dénouer d'abord la corde"
-        ],
-        correctAnswer: 1,
-        explanation: "Soutenir le corps de la victime avant de couper la corde pour éviter la chute."
-    },
-
-    // ===== QUESTIONS DU QCM FORMATIF N°1 =====
     {
         id: 101,
         category: QUESTION_CATEGORIES.REANIMATION,
-        question: "Parmi les situations suivantes, dans quel(s) cas pourrait-on ne pas débuter les gestes de réanimation cardio-pulmonaire?",
+        question: "Face à laquelle de ces victimes en arrêt cardio-respiratoire ne débute-t-on pas la réanimation cardio-pulmonaire ?",
         answers: [
             "Personne de 85ans en arrêt cardiaque",
             "Pendu retrouvé dans un bois",
@@ -1296,12 +1057,13 @@ const QUESTIONS_BANK = [
         category: QUESTION_CATEGORIES.ANATOMIE,
         question: "Où est situé le centre de commande autonome de la respiration?",
         answers: [
-            "Au niveau de l'encéphale",
+            "Au niveau du cortex cérébral",
             "Au niveau du cervelet",
             "Au niveau du tronc cérébral"
         ],
         correctAnswer: 2,
-        explanation: "Le centre respiratoire est situé dans le bulbe rachidien, qui fait partie du tronc cérébral."
+        explanation: "Le centre respiratoire autonome se trouve dans le tronc cérébral (bulbe rachidien et pont). Le cortex ne commande que la respiration volontaire, et le cervelet coordonne les mouvements.",
+        source: "https://www.ncbi.nlm.nih.gov/books/NBK538311/"
     },
     {
         id: 105,
@@ -1412,18 +1174,6 @@ const QUESTIONS_BANK = [
         explanation: "Ordre anatomique : cardia (entrée estomac), pylore (sortie estomac), sphincter anal (sortie tube digestif)."
     },
     {
-        id: 114,
-        category: QUESTION_CATEGORIES.CONSCIENCE,
-        question: "Quelle est la définition de l'anisocorie?",
-        answers: [
-            "Deux pupilles en contraction maximale",
-            "Deux pupilles en dilatation maximale",
-            "Deux pupilles de diamètre différent"
-        ],
-        correctAnswer: 2,
-        explanation: "L'anisocorie désigne une inégalité pupillaire (pupilles de taille différente)."
-    },
-    {
         id: 115,
         category: QUESTION_CATEGORIES.CIRCULATION,
         question: "Quelle(s) caractéristique(s) permet(tent) de distinguer une veine d'une artère?",
@@ -1462,64 +1212,28 @@ const QUESTIONS_BANK = [
     {
         id: 118,
         category: QUESTION_CATEGORIES.RESPONSABILITE,
-        question: "Qui est le praticien de l'art de soigner?",
+        question: "Selon la loi coordonnée du 10 mai 2015, qui est praticien de l'art médical (art de guérir) ?",
         answers: [
             "Le secouriste-ambulancier",
             "L'infirmier",
             "Le médecin"
         ],
         correctAnswer: 2,
-        explanation: "Seul le médecin est praticien de l'art de soigner selon la législation belge."
-    },
-    {
-        id: 119,
-        category: QUESTION_CATEGORIES.RESPONSABILITE,
-        question: "Sous quelle tutelle politique le secouriste-ambulancier '112' agit-il?",
-        answers: [
-            "Service Public Fédéral de la Santé Publique",
-            "Service Public Fédéral de l'Intérieur",
-            "Service Public Fédéral des Transports"
-        ],
-        correctAnswer: 1,
-        explanation: "Le service 112 dépend du SPF Intérieur en Belgique."
-    },
-    {
-        id: 120,
-        category: QUESTION_CATEGORIES.CARTOGRAPHIE,
-        question: "Sur une carte à l'échelle 1/100000 que représente 1cm?",
-        answers: [
-            "1km",
-            "10km",
-            "100km"
-        ],
-        correctAnswer: 0,
-        explanation: "Échelle 1/100000 : 1 cm sur la carte = 1 km sur le terrain."
-    },
-
-    // ===== QUESTIONS DU QCM FORMATIF N°2 =====
-    {
-        id: 121,
-        category: QUESTION_CATEGORIES.RESPONSABILITE,
-        question: "En quelle année la première législation concernant l'Aide Médicale Urgente est-elle apparue?",
-        answers: [
-            "1955",
-            "1965",
-            "1994"
-        ],
-        correctAnswer: 1,
-        explanation: "La première législation AMU belge est apparue en 1965."
+        explanation: "L'art médical est réservé au porteur du diplôme de docteur en médecine (art. 3). L'infirmier exerce l'art infirmier (art. 45). Le secouriste-ambulancier est une profession de soins de santé enregistrée auprès du SPF Santé publique (art. 65-66), qui assiste le médecin ou l'infirmier.",
+        source: "https://www.ejustice.just.fgov.be/eli/loi/2015/05/10/2015A24141/justel"
     },
     {
         id: 122,
         category: QUESTION_CATEGORIES.RESPONSABILITE,
-        question: "Lors d'une intervention demandée par le 100/112, qui décide en finalité de l'hôpital d'admission d'une victime?",
+        question: "Lors d'une intervention 112 où un SMUR est présent auprès du patient, qui décide en finalité de l'hôpital d'admission ?",
         answers: [
             "La victime",
             "Le préposé 112",
             "Le médecin"
         ],
         correctAnswer: 2,
-        explanation: "C'est le médecin régulateur qui décide de l'hôpital d'admission."
+        explanation: "En principe, le préposé 112 désigne l'hôpital le plus proche disposant d'une fonction de soins urgents spécialisés, calculé selon le délai d'intervention. Quand un SMUR intervient, son médecin peut désigner l'hôpital le plus adéquat selon l'état du patient (art. 4bis et 6 de la loi du 8 juillet 1964). La Belgique n'a pas de « médecin régulateur » de type SAMU.",
+        source: "https://www.ejustice.just.fgov.be/eli/loi/1964/07/08/1964070807/justel"
     },
     {
         id: 123,
@@ -1555,7 +1269,8 @@ const QUESTIONS_BANK = [
             "Une aphasie"
         ],
         correctAnswer: 0,
-        explanation: "L'oxygène HC est systématiquement indiqué en cas d'altération sévère de la conscience."
+        explanation: "En cas d'altération sévère de la conscience, l'O2 haute concentration est indiqué d'emblée selon les protocoles S-A, puis ajusté selon la SpO2 (cible 94-98 %, 88-92 % chez le BPCO hypercapnique connu) quand une mesure fiable est disponible. Une hyperthermie ou une aphasie isolées ne justifient pas d'O2 systématique.",
+        source: "https://thorax.bmj.com/content/72/Suppl_1/ii1"
     },
     {
         id: 126,
@@ -1594,28 +1309,17 @@ const QUESTIONS_BANK = [
         explanation: "Toutes ces causes peuvent déclencher des convulsions."
     },
     {
-        id: 129,
-        category: QUESTION_CATEGORIES.ANATOMIE,
-        question: "Que comprend le système nerveux central?",
-        answers: [
-            "La moelle épinière",
-            "Le tronc cérébral",
-            "Le cerveau"
-        ],
-        correctAnswer: 4,
-        explanation: "Le SNC comprend le cerveau, le tronc cérébral et la moelle épinière."
-    },
-    {
         id: 130,
         category: QUESTION_CATEGORIES.ANATOMIE,
         question: "Que réalise le système nerveux périphérique?",
         answers: [
-            "Il transmet les informations",
-            "Il analyse les sensations périphériques",
-            "Il régule le système autonome"
+            "Il transmet les informations entre le système nerveux central et le reste du corps",
+            "Il analyse et interprète les sensations",
+            "Il est protégé par la boîte crânienne et le canal rachidien"
         ],
-        correctAnswer: 4,
-        explanation: "Le SNP transmet les informations, analyse les sensations et participe à la régulation autonome."
+        correctAnswer: 0,
+        explanation: "Le SNP (nerfs crâniens et rachidiens, ganglions) conduit les informations sensitives vers le SNC et les ordres moteurs et autonomes vers les organes. L'analyse et l'intégration se font dans le SNC (encéphale et moelle), qui est seul protégé par le crâne et la colonne vertébrale.",
+        source: "https://www.ncbi.nlm.nih.gov/books/NBK542179/"
     },
     {
         id: 131,
@@ -1708,10 +1412,11 @@ const QUESTIONS_BANK = [
         answers: [
             "La saturation en oxygène",
             "La fréquence respiratoire exprimée par minute",
-            "Le temps de recoloration capillaire"
+            "L'évaluation du travail respiratoire (tirage, utilisation des muscles accessoires)"
         ],
         correctAnswer: 4,
-        explanation: "Le bilan respiratoire comprend la SpO2, la fréquence respiratoire et l'évaluation de la perfusion."
+        explanation: "Le bilan du B comprend la fréquence, le rythme et l'amplitude respiratoires, le travail respiratoire (tirage, muscles accessoires) et la SpO2. Le temps de recoloration capillaire relève du C (circulation).",
+        source: "https://www.provincedeliege.be/sites/default/files/media/15577/Fiche%20Memo%2001%20WEB%20Algorithme%20g%C3%A9n%C3%A9ral%20de%20Prise%20En%20Charge.pdf"
     },
     {
         id: 139,
@@ -1737,8 +1442,6 @@ const QUESTIONS_BANK = [
         correctAnswer: 0,
         explanation: "Les organes pleins abdominaux sont : rate, foie, pancréas et reins."
     },
-
-    // ===== QUESTIONS SÉLECTIONNÉES DU QCM FORMATIF N°3 =====
     {
         id: 141,
         category: QUESTION_CATEGORIES.RESPIRATION,
@@ -1777,7 +1480,7 @@ const QUESTIONS_BANK = [
     },
     {
         id: 144,
-        category: QUESTION_CATEGORIES.MATERIEL,
+        category: QUESTION_CATEGORIES.RESPIRATION,
         question: "Quelle est la saturation cible pour un patient sans risque hypercapnique?",
         answers: [
             "Entre 94% et 100%",
@@ -1816,12 +1519,13 @@ const QUESTIONS_BANK = [
         category: QUESTION_CATEGORIES.TRAUMATOLOGIE,
         question: "Quelles sont les lésions internes les plus hémorragiques au niveau de l'abdomen?",
         answers: [
-            "Le foie, la rate, le diaphragme",
-            "Le foie, les reins, les intestins",
-            "La rate, les ovaires, la vessie"
+            "Le foie, la rate, les gros vaisseaux (aorte, veine cave)",
+            "L'estomac, les intestins, la vessie",
+            "Les ovaires, l'appendice, la vésicule biliaire"
         ],
         correctAnswer: 0,
-        explanation: "Le foie et la rate sont les organes abdominaux les plus vascularisés et donc les plus hémorragiques."
+        explanation: "Les lésions abdominales les plus hémorragiques touchent les organes pleins très vascularisés (foie, rate) et les gros vaisseaux (aorte, veine cave). Les organes creux (estomac, intestins, vessie) exposent surtout au risque de péritonite.",
+        source: "https://securitecivile.be/sites/default/files/formation_secouriste_ambulancier.pdf"
     },
     {
         id: 148,
@@ -1845,7 +1549,8 @@ const QUESTIONS_BANK = [
             "Contenir l'écoulement du sang"
         ],
         correctAnswer: 0,
-        explanation: "Le pansement occlusif évite la contamination, empêche l'entrée d'air (pneumothorax) et contient les écoulements."
+        explanation: "Le pansement occlusif (ex. sur une éviscération ou une brûlure) protège la plaie de la contamination. Attention : sur une plaie thoracique ouverte, l'ERC 2025 recommande de NE PAS appliquer de pansement occlusif (risque de pneumothorax sous tension). On laisse la plaie à l'air libre, ou on pose un pansement non occlusif ou à valve si l'on est formé. Pour contenir un saignement, on utilise un pansement compressif ou une compression directe.",
+        source: "https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf"
     },
     {
         id: 150,
@@ -1905,7 +1610,8 @@ const QUESTIONS_BANK = [
             "Le patient doit ouvrir les yeux quand on l'appelle"
         ],
         correctAnswer: 0,
-        explanation: "EPaDoNo : E(yeux), Pa(role = toute réaction à l'appel), Do(uleur), No(n réactif)."
+        explanation: "EPADONO : É = Éveil (patient spontanément éveillé), PA = PArole (la victime réagit quand on lui parle ou l'appelle), DO = DOuleur (réagit uniquement à un stimulus douloureux), NO = NOn réactif. C'est une forme simplifiée de l'échelle de Glasgow (équivalent de l'AVPU).",
+        source: "https://civieleveiligheid.be/sites/default/files/b01-10-cours-b.pdf"
     },
     {
         id: 155,
@@ -1919,8 +1625,6 @@ const QUESTIONS_BANK = [
         correctAnswer: 4,
         explanation: "Toutes ces solutions sont acceptables : sérum physiologique (NaCl 0,9%) et compresses stériles."
     },
-
-    // ===== QUESTIONS SUPPLÉMENTAIRES DU QCM FORMATIF N°4 =====
     {
         id: 156,
         category: QUESTION_CATEGORIES.OBSTETRIQUE,
@@ -1990,8 +1694,9 @@ const QUESTIONS_BANK = [
             "Porter une tenue fermée d'ambulancier et des gants",
             "Éviter de boire, fumer ou manger avant d'avoir été contrôlé"
         ],
-        correctAnswer: 4,
-        explanation: "Toutes ces précautions sont nécessaires en cas de transport d'une personne irradiée."
+        correctAnswer: 3,
+        explanation: "Une victime irradiée n'irradie pas plus qu'un brûlé ne brûle : l'irradiation cesse dès que la personne est soustraite à la source, et la victime n'est pas radioactive. Aucune de ces mesures n'est donc imposée par l'irradiation : on applique les précautions standard et l'urgence médicale prime. Ces mesures (emballage, tenue fermée, ne pas boire, manger ou fumer avant contrôle) s'appliquent en revanche à une victime CONTAMINÉE (particules radioactives sur la peau ou les vêtements, ou dans l'organisme).",
+        source: "https://recherche-expertise.asnr.fr/sites/default/files/2023-03/risques%20rayonnements%20ionisants%20situation%20accidentelle.pdf"
     },
     {
         id: 162,
@@ -2031,7 +1736,7 @@ const QUESTIONS_BANK = [
     },
     {
         id: 165,
-        category: QUESTION_CATEGORIES.BRULURES,
+        category: QUESTION_CATEGORIES.URGENCES,
         question: "Que faut-il faire pour dégager une victime pendue?",
         answers: [
             "Défaire le nœud du cou",
@@ -2054,18 +1759,6 @@ const QUESTIONS_BANK = [
         explanation: "Toutes ces situations nécessitent de l'oxygène haute concentration."
     },
     {
-        id: 167,
-        category: QUESTION_CATEGORIES.REANIMATION,
-        question: "Pour une réanimation cardio-pulmonaire d'un jeune enfant, quelle est la fréquence idéale de compression thoracique?",
-        answers: [
-            "Minimum 60 compressions/minute",
-            "Minimum 80 compressions/minute",
-            "Minimum 100 compressions/minute"
-        ],
-        correctAnswer: 2,
-        explanation: "Même fréquence que chez l'adulte : minimum 100 compressions/minute pour les enfants."
-    },
-    {
         id: 168,
         category: QUESTION_CATEGORIES.TRAUMATOLOGIE,
         question: "Quels sont les risques de lésions cutanées?",
@@ -2082,12 +1775,13 @@ const QUESTIONS_BANK = [
         category: QUESTION_CATEGORIES.PEDIATRIE,
         question: "Quelle est la fréquence respiratoire normale du jeune enfant?",
         answers: [
-            "+/- 40 respirations/minute",
-            "+/- 15 respirations/minute",
-            "+/- 20 respirations/minute"
+            "Entre 20 et 40 respirations/minute environ",
+            "Entre 10 et 15 respirations/minute",
+            "Entre 60 et 80 respirations/minute"
         ],
-        correctAnswer: 2,
-        explanation: "Fréquence respiratoire normale du jeune enfant : environ 20 respirations/minute."
+        correctAnswer: 0,
+        explanation: "Selon l'ERC 2025 (valeurs normales approximatives), la FR du jeune enfant se situe environ entre 20 et 40/min (1 an : 20-50, 2 ans : 18-40, 5 ans : 17-30). 10-15/min correspond à un adulte, 60-80/min est franchement tachypnéique.",
+        source: "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf"
     },
     {
         id: 170,
@@ -2110,8 +1804,9 @@ const QUESTIONS_BANK = [
             "La respiration et les cris",
             "La respiration et la couleur"
         ],
-        correctAnswer: 2,
-        explanation: "Évaluation du nouveau-né : respiration (priorité) et couleur (cyanose)."
+        correctAnswer: 0,
+        explanation: "Selon l'ERC 2025, l'évaluation initiale du nouveau-né porte sur la respiration, la fréquence cardiaque et le tonus musculaire. La couleur est un mauvais indicateur de l'oxygénation (le nouveau-né sain est cyanosé à la naissance) et ne doit plus servir à l'évaluer. L'absence de cris peut traduire une apnée, mais les cris ne sont pas un critère d'évaluation en soi.",
+        source: "https://www.erc.edu/media/rgrn0faa/gl2025-08-nls-e.pdf"
     },
     {
         id: 172,
@@ -2160,65 +1855,301 @@ const QUESTIONS_BANK = [
         ],
         correctAnswer: 1,
         explanation: "Convulsions hyperthermiques : découvrir l'enfant, refroidissement progressif et surveillance."
+    },
+    {
+        id: 176,
+        category: QUESTION_CATEGORIES.REANIMATION,
+        question: "Selon les recommandations ERC 2025, quelle est la profondeur de compression thoracique recommandée chez l'adulte ?",
+        answers: [
+            "2 à 3 cm",
+            "3 à 4 cm",
+            "Au moins 7 cm"
+        ],
+        correctAnswer: 3,
+        explanation: "Aucune proposition n'est correcte. L'ERC 2025 recommande une profondeur d'au moins 5 cm sans dépasser 6 cm, à une fréquence de 100 à 120/min, avec un relâchement complet du thorax entre chaque compression.",
+        source: "https://www.erc.edu/media/wrhj5sye/gl2025-04-bls-e.pdf"
+    },
+    {
+        id: 177,
+        category: QUESTION_CATEGORIES.REANIMATION,
+        question: "Pourquoi la présence d'une rigidité cadavérique évidente impose-t-elle de débuter immédiatement une réanimation cardio-pulmonaire ?",
+        answers: [
+            "Parce qu'elle signe un arrêt cardiaque très récent",
+            "Parce qu'elle indique une hypothermie profonde réversible",
+            "Parce que la défibrillation est alors plus efficace"
+        ],
+        correctAnswer: 5,
+        explanation: "La prémisse est fausse : la rigidité cadavérique est un signe de mort certaine. Selon l'ERC, la RCP n'est pas débutée en présence de signes évidents et irréversibles de décès (rigidité, lividités, lésions incompatibles avec la vie). La question est donc absurde.",
+        source: "https://www.erc.edu/media/ad5dtph1/gl2025-01-exec-e.pdf"
+    },
+    {
+        id: 178,
+        category: QUESTION_CATEGORIES.RESPONSABILITE,
+        question: "Selon l'AR du 4 juillet 2024 fixant les normes d'agrément des services ambulanciers AMU, quel est le temps de départ maximal d'une ambulance 112 assurant une garde sous toit ?",
+        answers: [
+            "3 minutes",
+            "10 minutes",
+            "15 minutes"
+        ],
+        correctAnswer: 0,
+        explanation: "L'AR du 4 juillet 2024 impose que les secours se rendent sur place le plus rapidement possible, avec un temps de départ de 3 minutes au maximum, en garde sous toit et avec un équipage complet (au moins deux S-A). Par dérogation (dispense de garde sous toit), ce délai peut être porté à 6 minutes.",
+        source: "https://etaamb.openjustice.be/fr/arrete-royal-du-04-juillet-2024_n2024007113.html"
+    },
+    {
+        id: 179,
+        category: QUESTION_CATEGORIES.MATERIEL,
+        question: "Chez un adulte en détresse respiratoire grave (SpO2 < 85 %), sans risque d'hypercapnie, quel débit initial faut-il régler pour un masque à réservoir (haute concentration) ?",
+        answers: [
+            "2 L/min",
+            "4 L/min",
+            "6 L/min"
+        ],
+        correctAnswer: 3,
+        explanation: "Aucune proposition n'est correcte. Le masque à réservoir s'utilise à 15 L/min pour que le réservoir reste gonflé ; à bas débit, la victime réinhale son CO2. Les débits de 2 à 6 L/min correspondent aux lunettes nasales.",
+        source: "https://www.brit-thoracic.org.uk/document-library/guidelines/emergency-oxygen/bts-guideline-for-oxygen-use-in-adults-in-healthcare-and-emergency-settings/"
+    },
+    {
+        id: 180,
+        category: QUESTION_CATEGORIES.CIRCULATION,
+        question: "Dans quel ventricule du cœur se trouvent les alvéoles pulmonaires où se font les échanges gazeux ?",
+        answers: [
+            "Le ventricule gauche",
+            "Le ventricule droit",
+            "Les deux ventricules"
+        ],
+        correctAnswer: 5,
+        explanation: "Question absurde : les alvéoles pulmonaires se trouvent dans les poumons, pas dans le cœur. Le ventricule droit envoie le sang vers les poumons par les artères pulmonaires, et le sang oxygéné revient à l'oreillette gauche par les veines pulmonaires.",
+        source: "https://www.kenhub.com/fr/library/anatomie/anatomie-de-la-respiration"
+    },
+    {
+        id: 181,
+        category: QUESTION_CATEGORIES.OBSTETRIQUE,
+        question: "En l'absence d'accouchement imminent, dans quelle position transporte-t-on de préférence une parturiente en fin de grossesse ?",
+        answers: [
+            "En décubitus dorsal strict (à plat dos)",
+            "En décubitus latéral gauche",
+            "En décubitus ventral"
+        ],
+        correctAnswer: 1,
+        explanation: "On privilégie le décubitus latéral gauche : à plat dos, l'utérus gravide comprime la veine cave inférieure, ce qui fait chuter la tension (syndrome de compression aorto-cave). Si cette position n'est pas tolérée, on peut installer la parturiente demi-assise ou sur le dos avec un coussin sous la fesse droite.",
+        source: "https://www.guide-regulation-medicale.fr/index.php?action=FrontDetailView&module=Fiche&record=824"
+    },
+    {
+        id: 182,
+        category: QUESTION_CATEGORIES.DEFIBRILLATION,
+        question: "Selon l'ERC 2025, comment placer les électrodes d'un DEA chez un enfant de moins de 25 kg ?",
+        answers: [
+            "Les deux électrodes sur le devant du thorax, même si elles se touchent",
+            "Les deux électrodes dans le dos, entre les omoplates",
+            "Une électrode sous la clavicule gauche et l'autre sous l'aisselle droite"
+        ],
+        correctAnswer: 3,
+        explanation: "Aucune n'est correcte. Chez l'enfant de moins de 25 kg (environ 8 ans), l'ERC 2025 recommande la position antéro-postérieure : une électrode au milieu du thorax, juste à gauche du sternum, et l'autre dans le dos entre les omoplates. Les électrodes ne doivent jamais se toucher. En position antéro-latérale (plus de 25 kg), on place une électrode sous la clavicule DROITE et l'autre sous l'aisselle GAUCHE.",
+        source: "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf"
+    },
+    {
+        id: 183,
+        category: QUESTION_CATEGORIES.DEFIBRILLATION,
+        question: "Combien de chocs le DEA doit-il délivrer chez une victime consciente qui parle normalement pour prévenir un arrêt cardiaque ?",
+        answers: [
+            "1 choc",
+            "2 chocs",
+            "3 chocs"
+        ],
+        correctAnswer: 5,
+        explanation: "La question est absurde. Un DEA ne se pose que sur une victime qui ne réagit pas et ne respire pas normalement (ERC 2025 BLS), et il ne délivre un choc que s'il détecte un rythme choquable. Une victime consciente qui parle a une circulation efficace.",
+        source: "https://www.erc.edu/media/wrhj5sye/gl2025-04-bls-e.pdf"
+    },
+    {
+        id: 184,
+        category: QUESTION_CATEGORIES.RESPONSABILITE,
+        question: "En Belgique, quel SPF est responsable de l'aide médicale urgente dès qu'une ambulance est envoyée vers la victime ?",
+        answers: [
+            "SPF Intérieur",
+            "SPF Santé publique, Sécurité de la Chaîne alimentaire et Environnement",
+            "SPF Mobilité et Transports"
+        ],
+        correctAnswer: 1,
+        explanation: "Le SPF Intérieur organise et gère les centrales d'urgence 112, sauf celle de Bruxelles. Le SPF Santé publique est responsable dès qu'un opérateur envoie une ambulance : il organise, maintient et finance les moyens AMU (ambulances, PIT, SMUR) et délivre le badge des secouristes-ambulanciers.",
+        source: "https://www.health.belgium.be/sites/default/files/media/files/2025-11/blikvanger_gezondheidszorg_dh_fr_v8.pdf"
+    },
+    {
+        id: 185,
+        category: QUESTION_CATEGORIES.CARTOGRAPHIE,
+        question: "Par convention, dans une coordonnée géographique telle que « 50.4674, 4.8720 » (Namur), que représente la première valeur?",
+        answers: [
+            "La latitude (position nord-sud)",
+            "La longitude (position est-ouest)",
+            "L'altitude en mètres"
+        ],
+        correctAnswer: 0,
+        explanation: "Par convention, la première valeur d'une coordonnée indique la position nord-sud (latitude) et la deuxième la position est-ouest (longitude). Dans un système tridimensionnel, la troisième indique la hauteur. Inverser les deux valeurs envoie l'ambulance à un endroit totalement différent.",
+        source: "https://ngi.be/fr/offre/les-services/services-geodesiques/systemes-de-coordonnees-belges/"
+    },
+    {
+        id: 186,
+        category: QUESTION_CATEGORIES.CARTOGRAPHIE,
+        question: "Le GPS de l'ambulance indique que la Belgique se situe à une latitude comprise entre 95° et 120° Nord. Laquelle correspond à Bruxelles?",
+        answers: [
+            "95° Nord",
+            "105° Nord",
+            "120° Nord"
+        ],
+        correctAnswer: 5,
+        explanation: "La question est absurde : la latitude va de 0° (équateur) à 90° (pôles). Une latitude de 95° à 120° Nord n'existe pas. La Belgique se situe environ entre 49,5° et 51,5° de latitude Nord (Bruxelles ≈ 50,85° N).",
+        source: "https://ngi.be/fr/offre/les-services/services-geodesiques/transformation-entre-systemes-de-coordonnees/"
+    },
+    {
+        id: 187,
+        category: QUESTION_CATEGORIES.URGENCES,
+        question: "Selon l'ERC 2025, que faire face à un diabétique conscient, capable d'avaler, présentant une hypoglycémie suspectée (glycémie < 70 mg/dL)?",
+        answers: [
+            "Donner 15 à 20 g de glucose par voie orale, puis recontrôler et répéter si les symptômes persistent après 15 minutes",
+            "Ne rien donner par la bouche et attendre le SMUR",
+            "Lui administrer son insuline habituelle"
+        ],
+        correctAnswer: 0,
+        explanation: "L'ERC 2025 recommande 15-20 g de glucose ou dextrose par voie orale si la personne est éveillée et peut avaler (à défaut : bonbons sucrés, 50-100 ml de jus de fruits ou de soda sucré). On répète si les symptômes persistent après 15 min et on propose une collation après récupération. Rien par la bouche chez une victime non réactive (risque d'inhalation) : appeler le 112.",
+        source: "https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf"
+    },
+    {
+        id: 188,
+        category: QUESTION_CATEGORIES.URGENCES,
+        question: "Selon l'ERC 2025, après une première injection d'adrénaline par auto-injecteur chez un adulte en anaphylaxie, quand peut-on administrer une deuxième dose si les symptômes persistent?",
+        answers: [
+            "Après 30 minutes",
+            "Jamais : une seule dose est autorisée hors milieu hospitalier",
+            "Après 1 heure"
+        ],
+        correctAnswer: 3,
+        explanation: "Aucune proposition n'est correcte : l'ERC 2025 recommande une deuxième dose d'adrénaline si les symptômes persistent 5 minutes après la première. L'auto-injecteur se place dans la face externe de la cuisse (0,5 mg chez l'adulte, 0,3 mg de 6 à 12 ans, 0,15 mg de 1 à 5 ans). La victime reste assise ou couchée et on appelle le 112.",
+        source: "https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf"
+    },
+    {
+        id: 189,
+        category: QUESTION_CATEGORIES.TRIAGE,
+        question: "Lequel de ces critères quantitatifs permet l'activation du Plan d'Intervention Médical (PIM, anciennement plan MASH) en Belgique?",
+        answers: [
+            "5 blessés graves",
+            "2 blessés graves",
+            "Au minimum 50 blessés légers"
+        ],
+        correctAnswer: 0,
+        explanation: "Selon le PIM (SPF Santé publique, 2017), l'activation peut se faire dès qu'un critère quantitatif est rempli : 5 blessés graves, 10 blessés de gravité inconnue, ou 20 personnes en danger ou à évacuer. Des critères qualitatifs (CBRN, attentat) peuvent aussi la justifier. Le pré-triage sur place suit le principe START (disques rouge et jaune), le triage au PMA classe les victimes en T1/T2/T3.",
+        source: "https://www.health.belgium.be/sites/default/files/media/files/2025-11/pim_janvier_2017_1.pdf"
+    },
+    {
+        id: 190,
+        category: QUESTION_CATEGORIES.TRANSPORT,
+        question: "Dans le Plan d'Intervention Médical (PIM), comment appelle-t-on le transport des victimes du point relais (ou du chantier) jusqu'au Poste Médical Avancé ?",
+        answers: [
+            "La petite noria",
+            "La grande noria",
+            "Le pré-tri"
+        ],
+        correctAnswer: 0,
+        explanation: "La petite noria (noria de relevage) amène les victimes du point relais jusqu'au point de triage du PMA. La grande noria désigne ensuite l'évacuation du PMA vers les hôpitaux. Le pré-tri est l'évaluation rapide (méthode START) qui fixe la priorité de relevage.",
+        source: "https://civieleveiligheid.be/sites/default/files/imported_files/2009-12-14cm_xiii_plan_intervention_medicale.pdf"
+    },
+    {
+        id: 191,
+        category: QUESTION_CATEGORIES.TRIAGE,
+        question: "Lors du pré-tri START d'un accident collectif, quelle catégorie reçoit une victime capable de marcher seule ?",
+        answers: [
+            "Rouge (immédiat)",
+            "Jaune (différé)",
+            "Vert (mineur)"
+        ],
+        correctAnswer: 2,
+        explanation: "Le premier critère de START est la marche : toute victime capable de se déplacer seule est classée verte (blessé léger) et dirigée vers un point de rassemblement. Le tri est ensuite répété, car son état peut changer.",
+        source: "https://chemm.hhs.gov/incident-primer/triage/start-triage"
+    },
+    {
+        id: 192,
+        category: QUESTION_CATEGORIES.TRIAGE,
+        question: "Selon la méthode START, quels critères classent en rouge (immédiat) une victime qui ne marche pas mais respire ?",
+        answers: [
+            "Une fréquence respiratoire supérieure à 30/min",
+            "Un pouls radial absent ou un temps de recoloration capillaire supérieur à 2 secondes",
+            "L'incapacité à obéir à un ordre simple"
+        ],
+        correctAnswer: 4,
+        explanation: "START évalue dans l'ordre la respiration, la perfusion et l'état mental : fréquence respiratoire > 30/min, pouls radial absent ou recoloration > 2 s, ou incapacité à exécuter un ordre simple classent chacun la victime en rouge. Sinon, elle est jaune.",
+        source: "https://remm.hhs.gov/startalgotext.htm"
+    },
+    {
+        id: 193,
+        category: QUESTION_CATEGORIES.TRIAGE,
+        question: "Au Poste Médical Avancé, que signifie la catégorie T3 du tri belge ?",
+        answers: [
+            "Traitement médical immédiat nécessaire : danger pour la vie, un membre ou un organe",
+            "Pas de danger vital, mais admission hospitalière nécessaire dans les heures qui suivent",
+            "Traitement qui peut être postposé ou non indispensable : transport en ambulance non nécessaire"
+        ],
+        correctAnswer: 2,
+        explanation: "Le PIM répartit les victimes en T1 (traitement immédiat, « lièvre » de la fiche METTAG), T2 (soins nécessaires mais différables de quelques heures, « tortue ») et T3 (contusions, plaies mineures, choc émotionnel : pas d'ambulance nécessaire, mais identification obligatoire).",
+        source: "https://www.health.belgium.be/sites/default/files/media/files/2025-11/pim_janvier_2017_1.pdf"
+    },
+    {
+        id: 194,
+        category: QUESTION_CATEGORIES.TOXICOLOGIE,
+        question: "Quel est le numéro du Centre Antipoisons belge, joignable 24 h/24 ?",
+        answers: [
+            "070 245 245",
+            "112",
+            "0800 14 689"
+        ],
+        correctAnswer: 0,
+        explanation: "Le Centre Antipoisons répond au 070 245 245, 24 h/24 et 7 j/7, gratuitement. En cas de danger vital (inconscience, détresse respiratoire, convulsions) ou d'intoxication au CO, on appelle d'abord le 112.",
+        source: "https://www.centreantipoisons.be/contact-fr/"
+    },
+    {
+        id: 195,
+        category: QUESTION_CATEGORIES.TOXICOLOGIE,
+        question: "Chez une victime intoxiquée au monoxyde de carbone (CO), que faut-il savoir de l'oxymètre de pouls classique ?",
+        answers: [
+            "Il mesure fidèlement l'oxygénation et guide l'oxygénothérapie",
+            "Il peut afficher une saturation faussement normale",
+            "Il affiche toujours une saturation effondrée qui confirme le diagnostic"
+        ],
+        correctAnswer: 1,
+        explanation: "L'oxymètre classique ne distingue pas la carboxyhémoglobine de l'oxyhémoglobine : la SpO2 peut paraître normale alors que le transport d'oxygène est effondré. On administre de l'oxygène à la plus haute concentration possible, quelle que soit la SpO2.",
+        source: "https://www.ncbi.nlm.nih.gov/books/NBK430740/"
+    },
+    {
+        id: 196,
+        category: QUESTION_CATEGORIES.TOXICOLOGIE,
+        question: "Un enfant vient d'avaler du déboucheur pour canalisations. Quelle conduite est correcte ?",
+        answers: [
+            "Le faire vomir le plus vite possible",
+            "Lui faire boire du lait ou du vinaigre pour neutraliser le produit",
+            "Lui donner du charbon actif"
+        ],
+        correctAnswer: 3,
+        explanation: "Aucune de ces conduites : il ne faut jamais faire vomir après l'ingestion d'un caustique (seconde brûlure de l'œsophage), ni tenter de le neutraliser. On rince la bouche, on peut proposer un verre d'eau si l'enfant avale normalement et on appelle le 112 : une hospitalisation urgente est recommandée.",
+        source: "https://www.centreantipoisons.be/tox-infos/deboucheurs-2/"
+    },
+    {
+        id: 197,
+        category: QUESTION_CATEGORIES.TOXICOLOGIE,
+        question: "Pourquoi le bouche-à-bouche est-il interdit chez une victime intoxiquée au CO, puisqu'il intoxique le sauveteur ?",
+        answers: [
+            "Parce que le CO passe dans l'air insufflé",
+            "Parce que la victime expire du CO en quantité mortelle",
+            "Parce que le CO traverse la peau des lèvres"
+        ],
+        correctAnswer: 5,
+        explanation: "La prémisse est fausse : le Centre Antipoisons précise qu'on peut pratiquer le bouche-à-bouche sur une victime intoxiquée au CO sans risque de s'intoxiquer. Le vrai danger pour le sauveteur est d'entrer dans la pièce contaminée : aérer, évacuer la victime et appeler le 112.",
+        source: "https://www.poisoncentre.be/app/uploads/2026/02/Brochure-Prevenir-lintoxication-au-CO-FR.pdf"
     }
-
 ];
 
-// Fonction pour mélanger les questions
-function shuffleQuestions(questions) {
-    const shuffled = [...questions];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
+if (typeof window !== 'undefined') {
+    window.QUESTIONS_VERSION = QUESTIONS_VERSION;
+    window.QUESTION_CATEGORIES = QUESTION_CATEGORIES;
+    window.QUESTIONS_BANK = QUESTIONS_BANK;
 }
 
-// Fonction pour obtenir 20 questions aléatoires
-function getRandomQuestions(count = 20) {
-    const shuffled = shuffleQuestions(QUESTIONS_BANK);
-    return shuffled.slice(0, count);
-}
-
-// Fonction pour obtenir les réponses avec les options standard
-function getAnswersWithStandardOptions(question) {
-    const standardOptions = [
-        "D. Aucune proposition n'est correcte",
-        "E. Toutes les propositions sont correctes", 
-        "F. Il est impossible de répondre : la question est absurde",
-        "G. Je ne sais pas"
-    ];
-    
-    // Ajouter les lettres A, B, C aux réponses si elles ne les ont pas déjà
-    const formattedAnswers = question.answers.map((answer, index) => {
-        const letter = String.fromCharCode(65 + index); // A=65, B=66, C=67
-        if (answer.startsWith(letter + ".")) {
-            return answer; // Déjà formatée
-        }
-        return `${letter}. ${answer}`;
-    });
-    
-    const allAnswers = [...formattedAnswers, ...standardOptions];
-    
-    // Ajuster l'index de la réponse correcte si c'est une réponse standard
-    let correctAnswerIndex = question.correctAnswer;
-    if (question.correctAnswer >= 3) {
-        correctAnswerIndex = question.correctAnswer; // L'index est déjà correct pour les réponses D, E, F, G
-    }
-    
-    return {
-        answers: allAnswers,
-        correctAnswer: correctAnswerIndex
-    };
-}
-
-// Export des fonctions et données
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {
-        QUESTIONS_BANK,
-        QUESTION_CATEGORIES,
-        shuffleQuestions,
-        getRandomQuestions,
-        getAnswersWithStandardOptions
-    };
-} 
+    module.exports = { QUESTIONS_VERSION, QUESTION_CATEGORIES, QUESTIONS_BANK };
+}
